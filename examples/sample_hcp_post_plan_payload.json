@@ -1,0 +1,46 @@
+{
+  "payload_version": 1,
+  "stage": "post_plan",
+  "access_token": "example-ephemeral-token",
+  "capabilities": {
+    "outcomes": true
+  },
+  "task_result_id": "taskrs-example001",
+  "task_result_enforcement_level": "advisory",
+  "task_result_callback_url": "https://app.terraform.io/api/v2/task-results/taskrs-example001/callback",
+  "run_id": "run-example001",
+  "run_app_url": "https://app.terraform.io/app/example-startup/workspaces/prod-core-infra/runs/run-example001",
+  "workspace_id": "ws-example001",
+  "workspace_name": "prod-core-infra",
+  "organization_name": "example-startup",
+  "flash_plan_metadata": {
+    "managed_resource_count": 28,
+    "module_count": 4,
+    "workspace_environments": ["staging", "production"],
+    "policy_checks_enabled": true,
+    "remote_state_managed": true,
+    "multi_az_enabled": true,
+    "resource_types": [
+      "aws_eks_cluster",
+      "aws_rds_cluster",
+      "aws_lb",
+      "aws_autoscaling_group",
+      "aws_s3_bucket"
+    ],
+    "secret_ignored_example": "must-never-be-retained"
+  },
+  "flash_company_context": {
+    "stage": "seed",
+    "sector": "ai_infra",
+    "corridor": "US",
+    "cash_usd": 2400000,
+    "monthly_burn_usd": 115000,
+    "monthly_revenue_usd": 42000,
+    "monthly_growth_pct": 14,
+    "gross_margin_pct": 76,
+    "nrr_pct": 118,
+    "headcount_fte": 11,
+    "founder_domain_years": 8,
+    "has_board_reporting": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "terraform": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "TFE_TOKEN",
+        "-e",
+        "TFE_ADDRESS",
+        "hashicorp/terraform-mcp-server:latest"
+      ]
+    },
+    "flash-venture-intelligence": {
+      "type": "streamable-http",
+      "url": "https://api.flash.zone/mcp",
+      "description": "FLASH Intelligence read-only CAMP capital-readiness, burn benchmarking, and runway survival MCP server (Official MCP Registry: io.github.Flashintelligence/flash-venture-intelligence)."
+    }
+  }
+}
