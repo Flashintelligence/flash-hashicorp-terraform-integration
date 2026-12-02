@@ -14,20 +14,46 @@
   "workspace_name": "prod-core-infra",
   "organization_name": "example-startup",
   "flash_plan_metadata": {
-    "managed_resource_count": 28,
-    "module_count": 4,
-    "workspace_environments": ["staging", "production"],
-    "policy_checks_enabled": true,
+    "terraform_version": "1.9.8",
+    "managed_resource_count": 34,
+    "module_count": 5,
     "remote_state_managed": true,
+    "drift_detection_enabled": true,
+    "drift_status": "clean",
+    "drifted_resource_count": 0,
+    "workspace_environments": ["staging", "production"],
     "multi_az_enabled": true,
+    "backup_or_failover_enabled": true,
+    "policy_checks_enabled": true,
+    "policy_framework": "Sentinel",
+    "policy_enforcement_level": "soft-mandatory",
+    "policy_checks_passed": 12,
+    "policy_checks_total": 12,
+    "providers": [
+      "registry.terraform.io/hashicorp/aws",
+      "registry.terraform.io/datadog/datadog",
+      "registry.terraform.io/snowflake-labs/snowflake",
+      "registry.terraform.io/openai/openai",
+      "registry.terraform.io/pinecone-io/pinecone"
+    ],
     "resource_types": [
       "aws_eks_cluster",
       "aws_rds_cluster",
+      "aws_backup_plan",
       "aws_lb",
       "aws_autoscaling_group",
-      "aws_s3_bucket"
+      "aws_s3_bucket",
+      "datadog_monitor",
+      "snowflake_warehouse",
+      "openai_project",
+      "pinecone_index"
     ],
-    "secret_ignored_example": "must-never-be-retained"
+    "secret_ignored_example": "must-never-be-retained",
+    "nested_config_check": {
+      "database_password": "nested-secret-must-never-leak",
+      "api_key": "sk-dummy-must-never-leak",
+      "safe_region_label": "us-east-1"
+    }
   },
   "flash_company_context": {
     "stage": "seed",

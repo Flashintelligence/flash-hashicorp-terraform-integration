@@ -1,0 +1,109 @@
+{
+  "purpose": "fundraising_due_diligence",
+  "organization_name": "example-ai-startup",
+  "workspaces": [
+    {
+      "workspace_name": "staging-core-infra",
+      "environment": "staging",
+      "terraform_version": "1.9.8",
+      "managed_resource_count": 22,
+      "module_count": 4,
+      "remote_state_managed": true,
+      "drift_detection_enabled": true,
+      "drift_status": "clean",
+      "drifted_resource_count": 0,
+      "multi_az_enabled": true,
+      "policy_checks_enabled": true,
+      "policy_framework": "Sentinel",
+      "policy_enforcement_level": "advisory",
+      "policy_checks_passed": 10,
+      "policy_checks_total": 10,
+      "providers": [
+        "registry.terraform.io/hashicorp/aws",
+        "registry.terraform.io/datadog/datadog"
+      ],
+      "resource_types": [
+        "aws_eks_cluster",
+        "aws_rds_cluster",
+        "aws_lb",
+        "datadog_monitor"
+      ]
+    },
+    {
+      "workspace_name": "prod-core-infra",
+      "environment": "production",
+      "terraform_version": "1.9.8",
+      "managed_resource_count": 38,
+      "module_count": 6,
+      "remote_state_managed": true,
+      "drift_detection_enabled": true,
+      "drift_status": "clean",
+      "drifted_resource_count": 0,
+      "multi_az_enabled": true,
+      "backup_or_failover_enabled": true,
+      "policy_checks_enabled": true,
+      "policy_framework": "Sentinel",
+      "policy_enforcement_level": "hard-mandatory",
+      "policy_checks_passed": 14,
+      "policy_checks_total": 14,
+      "providers": [
+        "registry.terraform.io/hashicorp/aws",
+        "registry.terraform.io/datadog/datadog",
+        "registry.terraform.io/cloudflare/cloudflare"
+      ],
+      "resource_types": [
+        "aws_eks_cluster",
+        "aws_rds_cluster",
+        "aws_backup_plan",
+        "aws_autoscaling_group",
+        "aws_lb",
+        "cloudflare_record",
+        "datadog_monitor"
+      ],
+      "nested_sensitive_probe": {
+        "client_secret": "must-never-appear-in-snapshot"
+      }
+    },
+    {
+      "workspace_name": "prod-ai-data-plane",
+      "environment": "production",
+      "terraform_version": "1.9.8",
+      "managed_resource_count": 14,
+      "module_count": 2,
+      "remote_state_managed": true,
+      "drift_detection_enabled": true,
+      "drift_status": "clean",
+      "drifted_resource_count": 0,
+      "policy_checks_enabled": true,
+      "policy_framework": "OPA",
+      "policy_enforcement_level": "soft-mandatory",
+      "policy_checks_passed": 8,
+      "policy_checks_total": 8,
+      "providers": [
+        "registry.terraform.io/snowflake-labs/snowflake",
+        "registry.terraform.io/openai/openai",
+        "registry.terraform.io/pinecone-io/pinecone"
+      ],
+      "resource_types": [
+        "snowflake_warehouse",
+        "snowflake_database",
+        "openai_project",
+        "pinecone_index"
+      ]
+    }
+  ],
+  "flash_company_context": {
+    "stage": "seed",
+    "sector": "ai_infra",
+    "corridor": "US",
+    "cash_usd": 2400000,
+    "monthly_burn_usd": 115000,
+    "monthly_revenue_usd": 42000,
+    "monthly_growth_pct": 14,
+    "gross_margin_pct": 76,
+    "nrr_pct": 118,
+    "headcount_fte": 11,
+    "founder_domain_years": 8,
+    "has_board_reporting": true
+  }
+}
